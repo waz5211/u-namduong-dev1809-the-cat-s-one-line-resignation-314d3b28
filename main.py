@@ -13,6 +13,10 @@ OUTPUT_PATH = "/output/entry.txt"
 
 
 def main() -> None:
+    # Guard the competition limits before writing anything out.
+    assert "\n" not in LINE, "entry must be a single line"
+    assert len(LINE.split()) <= 25, "entry must be at most 25 words"
+    assert len(LINE) <= 200, "entry must be at most 200 characters"
     parent = os.path.dirname(OUTPUT_PATH)
     if parent:
         os.makedirs(parent, exist_ok=True)
